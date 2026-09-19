@@ -4,6 +4,7 @@ The purpose of this page is to serve as the entry point to know how to write and
 
 ## Naming Conventions
 - React Components: Use **PascalCase** for both the component name and its file name (e.g., Footer.tsx, Navbar.tsx).
+- React Router Routes (Pages): Use **PascalCase** for both the component name and its file name (e.g., Home.tsx, Login.tsx).
 - Variables and Functions: Use **camelCase** for variables, functions, and custom hooks (e.g., fetchEvents, isLoading).
 - Constants and Environment Variables: Use **UPPER_SNAKE_CASE** for global configuration values and env variables (e.g., API_SPOTIFY, BLOCK_SIZE).
 - Utilities and Services: Use **kebab-case** for non-component files, helpers, and middleware (e.g., format-date.ts, ticketmaster-api.ts).
