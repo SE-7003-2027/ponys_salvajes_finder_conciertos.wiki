@@ -37,3 +37,11 @@ The purpose of this page is to serve as the entry point to know how to write and
   For more information about conventional commits, consult these resources:
   - https://www.conventionalcommits.org/en/v1.0.0/
   - https://gist.github.com/qoomon/5dfcdf8eec66a051ecd85625518cfd13
+- Branch names must follow the format `<type>/<short-description>` using **kebab-case**. Use the same prefixes as Conventional Commits to represent intent:
+  - `feat/`: New features
+  - `fix/`: Bug fixes
+  - `refactor/`: Code restructuring without visual or behavioral changes
+  - `chore/`: Tooling, build config, or dependency updates
+  - `docs/`: Documentation or README updates
+  For more information about conventional branch names, consult the following resource:
+  - https://conventionalbranch.org/
