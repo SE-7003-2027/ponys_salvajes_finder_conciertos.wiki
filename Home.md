@@ -1,30 +1,76 @@
 # Welcome to the Ponys Salvajes | Concert Finder Wiki 🎸
 
 ## 📖 About the Project and Framework
-Concert Finder is a software engineering project developed by the **Ponys Salvajes** team. It is a web application designed to search, discover, and track musical events.
+**Concert Finder** is a full-stack web application developed by the **Ponys Salvajes** team, designed to search, discover, and track live musical events while connecting users' listening habits with upcoming tours.
 
-To manage our development process, we follow the **User Story Mapping (USM)** framework. This methodology allows us to visualize the complete user journey and prioritize tasks in incremental deliveries through two-week Sprints. By mapping user stories, the team ensures continuous delivery of functional value without losing sight of the overall product vision.
+To manage our engineering lifecycle, we follow the **User Story Mapping (USM)** framework. This methodology allows us to visualize the end-to-end user journey and deliver functional value incrementally through two-week Sprints:
+* **Sprint 1:** Core UI architecture, static mock prototypes, and base routing.
+* **Sprint 2:** Real-time Ticketmaster Discovery API integration, client-side caching, live search, and local JWT authentication.
+* **Sprint 3:** Spotify OAuth 2.0 integration, personalized artist recommendations, encrypted token persistence in PostgreSQL, and hybrid artist music profiles (Spotify + MusicBrainz fallback).
 
-## 💻 Chosen Technologies (Stack)
-We selected the following technologies to ensure a modern, scalable, and efficient development:
-* **Frontend (React):** Chosen for its component-based architecture, which streamlines the development of an interactive and responsive user interface.
-* **Backend (Express + Node.js):** Provides a lightweight and high-performance server. Using Node.js allows us to keep JavaScript as the primary language across the entire project.
-* **Database (PostgreSQL):** A robust relational database, ideal for maintaining the integrity of user data, histories, and preferences.
-* **External APIs:** 
-  * *Spotify Web API:* Essential for analyzing user music tastes and generating accurate recommendations based on their listening history.
-  * *Ticketmaster API:* An industry-leading provider used to fetch official data, dates, venues, and direct ticket purchase links.
+---
+
+## 💻 System Architecture & Stack
+
+We selected a modern, decoupled Single Page Application (SPA) architecture:
+
+| Layer | Technology | Role & Justification |
+| :--- | :--- | :--- |
+| **Frontend** | **React + Vite + TypeScript** | Component-based UI with strict static typing and fast HMR bundling. |
+| **Backend** | **Node.js + Express** | Lightweight RESTful API handling authentication, token encryption, and external API proxying. |
+| **Database** | **PostgreSQL** | Relational persistence for user accounts and AES-encrypted Spotify OAuth tokens. |
+| **Ticketing API** | **Ticketmaster Discovery API** | Official source for live concert dates, venues, pricing, and direct ticket links. |
+| **Music APIs** | **Spotify Web API & MusicBrainz** | Powers user top-artist recommendations, embedded players, and studio discographies. |
+| **Testing** | **Node.js Test Runner (`node:test`)** | 28+ automated backend unit tests with mocked `fetch` providers for zero-network CI validation. |
+
+### High-Level System Diagram
+
+```mermaid
+flowchart LR
+    User((User)) -->|HTTP / 127.0.0.1:5173| Client
+    
+    subgraph Browser [Frontend SPA - React / Vite / TS]
+        Client[UI Components & Pages]
+        Cache[(localStorage Cache)]
+        Client <--> Cache
+    end
+
+    subgraph Server [Backend API - Node.js / Express :3000]
+        API[REST Router & Controllers]
+        Auth[JWT & AES-256 Crypto]
+        MemCache[(In-Memory Music Cache)]
+        API --> Auth
+        API <--> MemCache
+    end
+
+    subgraph Database [Persistence]
+        PG[(PostgreSQL\nconcert_finder)]
+    end
+
+    subgraph External [External Providers]
+        TM[Ticketmaster Discovery API]
+        SP[Spotify Web API & OAuth]
+        MB[MusicBrainz API]
+    end
+
+    Client <-->|REST JSON / JWT| API
+    Client <-->|Cached Event Queries| TM
+    Auth <-->|SQL Queries| PG
+    API <-->|OAuth 2.0 & Discography| SP
+    API <-->|Server-side Event Lookup| TM
+    API <-->|Fallback Discography| MB
+```
+
+---
 
 ## 🛠️ Pull Request (PR) Guide
-To maintain code quality and organization, all developers must integrate their changes using the repository's official Pull Request template.
+To maintain code quality and prevent regressions, all developers must integrate their changes using the repository's official Pull Request workflow:
 
-**Steps to follow:**
-1. Create your working branch from the agreed base branch (e.g., `initial-structure`).
-2. Commit your changes following the *Conventional Commits* specification (e.g., `feat:`, `docs:`, `fix:`).
-3. Push your branch (`git push`) and open a Pull Request on GitHub.
-4. When opening the PR, the `.github/pull_request_template.md` file will automatically load in the description box.
-5. **You must fill out the template:**
-   * **Description:** Briefly explain what your code does.
-   * **Related Issue:** Use closing keywords to close issues automatically (e.g., `Closes #15`).
-   * **Type of Change:** Check the appropriate box with a lowercase `x` (i.e., `[x]`).
-   * **Checklist:** Verify that your code meets all team standards.
-6. Request a review from team members and wait for at least one *Approve* before merging.
+1. **Branching:** Create your working branch from the current sprint integration branch (e.g., `feat/sprint-three-music-service-integration`) following `<type>/<short-description>` in `kebab-case`.
+2. **Commits:** Commit changes adhering to the **Conventional Commits** specification (`feat:`, `fix:`, `docs:`, `refactor:`, `test:`).
+3. **Testing:** Run `cd server && npm test` locally to ensure all unit tests pass before pushing.
+4. **Pull Request Template:** When opening a PR on GitHub, `.github/pull_request_template.md` will load automatically. Complete all sections:
+   * **Description & Changes Made:** Summarize technical modifications.
+   * **Related Issue:** Link the board task using closing keywords (e.g., `Closes #42`).
+   * **Type of Change & Checklist:** Mark checkboxes with `[x]`.
+5. **Code Review:** Assign at least one reviewer (e.g., `@hervazc` or a team member) and wait for approval before merging.
