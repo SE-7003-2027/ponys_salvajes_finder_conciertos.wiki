@@ -49,5 +49,6 @@ graph TD
     MusicSec --> Player[SpotifyPlayer.tsx - Embedded Iframe]
     MusicSec --> Disc[Discography.tsx - Filters & Show All]
     Disc --> RelCard[ReleaseCard.tsx]
-``` an artist's route triggers the rendering of their specific artist profile.
+    an artist's route triggers the rendering of their specific artist profile.
 * **Detailed Concert Views:** The detailed concert view specs include comprehensive information such as the venue, map/address, prices, and external ticketing links.
+```
