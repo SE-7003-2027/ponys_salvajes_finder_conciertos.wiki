@@ -6,7 +6,44 @@ The purpose of this page is to serve as the entry point to know how to write and
 - React Components: Use **PascalCase** for both the component name and its file name (e.g., Footer.tsx, Navbar.tsx).
 - React Router Routes (Pages): Use **PascalCase** for both the component name and its file name (e.g., Home.tsx, Login.tsx).
 - Variables and Functions: Use **camelCase** for variables, functions, and custom hooks (e.g., fetchEvents, isLoading).
-- Constants and Environment Variables: Use **UPPER_SNAKE_CASE** for global configuration values and env variables (e.g., API_SPOTIFY, BLOCK_SIZE).
+- Constants and Environment Variables: Use **UPPER_SNAKE_CASE** for global configuration values and env variables (e.g., API_SPOTIFY, BLOCK_SIZE).# Style Guide, Conventions & Quality Standards 📐
+
+To ensure maintainability and clean collaboration across the **Ponys Salvajes** codebase, all contributors adhere to the following standards.
+
+## 1. Naming Conventions
+
+| Element | Convention | Example |
+| :--- | :--- | :--- |
+| **React Components** | `PascalCase` (Component & Filename) | `ConcertCard.tsx`, `SpotifyPlayer.tsx` |
+| **React Pages / Routes** | `PascalCase` | `Home.tsx`, `Login.tsx` |
+| **Variables & Functions** | `camelCase` | `getTopArtists()`, `isLoading` |
+| **Constants & Env Vars** | `UPPER_SNAKE_CASE` | `VITE_SPOTIFY_CLIENT_ID`, `ENCRYPTION_KEY` |
+| **Services & Utilities** | `kebab-case` | `spotify-service.ts`, `recommendation-service.ts` |
+| **Types & Interfaces** | `PascalCase` | `SpotifyArtist`, `Concert` |
+
+---
+
+## 2. TypeScript & Architectural Rules
+* **Zero `any` Policy:** The use of `any` is strictly prohibited. All API payloads and props must be explicitly typed.
+* **Strict Union Types:** Do not use raw strings to represent finite states or categories. Define explicit string literal unions:
+  ```typescript
+  type EventStatus = 'CONFIRMED' | 'POSTPONED' | 'CANCELLED';
+  type ReleaseType = 'album' | 'single';
+  ```
+* **Centralized Entities:** Shared domain models (`SpotifyArtist`, `Concert`, `User`) must reside inside `client/src/types/` rather than inside UI components.
+* **Separation of Concerns (Single Responsibility):** UI components must never call `fetch` directly; all network requests and caching logic belong in `client/src/services/`.
+
+---
+
+## 3. Automated Testing & Pre-PR Quality Checklist
+* **Clean Code:** Remove all debugging `console.log` statements and inline `TODO` comments before opening a Pull Request.
+* **Backend Unit Tests:** The server includes 28+ automated unit tests built on `node:test` with mocked `fetch` calls (requiring no active database or internet connection). Always verify tests pass before pushing:
+  ```bash
+  cd server && npm test
+  ```
+* **Conventional Commits & Branches:**
+  * **Branches:** `<type>/<short-description>` in `kebab-case` (e.g., `feat/artist-spotify-profile`, `docs/update-wiki`).
+  * **Commits:** `<type>(<scope>): <description>` (e.g., `feat(artist): show Spotify profile, player and discography`, `docs(readme): add PostgreSQL setup`).
 - Utilities and Services: Use **kebab-case** for non-component files, helpers, and middleware (e.g., format-date.ts, ticketmaster-api.ts).
 - Types and Interfaces: Use **PascalCase** (e.g., Concert, UserProfile).
 
